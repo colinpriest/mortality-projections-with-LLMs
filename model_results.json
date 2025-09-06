@@ -1,0 +1,98 @@
+{
+  "life_expectancy": {
+    "central": 81.90356096581877,
+    "lower": 79.78626668759959,
+    "upper": 84.6918287671653,
+    "std": 1.2913066781845395
+  },
+  "model_weights": {
+    "lee_carter": 0.3,
+    "cbd": 0.2,
+    "ml": 0.25,
+    "llm_adjusted": 0.25
+  },
+  "scenarios": [
+    {
+      "name": "Medical Breakthrough",
+      "description": "Major advances in cancer and Alzheimer's treatment",
+      "probability": 0.3,
+      "impact": -0.15,
+      "age_groups": [
+        60,
+        70,
+        80,
+        90
+      ]
+    },
+    {
+      "name": "Climate Health Crisis",
+      "description": "Increased heat waves and vector-borne diseases",
+      "probability": 0.4,
+      "impact": 0.08,
+      "age_groups": [
+        0,
+        10,
+        70,
+        80,
+        90
+      ]
+    },
+    {
+      "name": "Next Pandemic",
+      "description": "Emergence of new infectious disease",
+      "probability": 0.2,
+      "impact": 0.25,
+      "age_groups": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    {
+      "name": "Baseline Continuation",
+      "description": "Current trends continue with minor fluctuations",
+      "probability": 0.5,
+      "impact": 0.0,
+      "age_groups": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    {
+      "name": "Longevity Revolution",
+      "description": "Anti-aging therapies become mainstream",
+      "probability": 0.1,
+      "impact": -0.25,
+      "age_groups": [
+        40,
+        50,
+        60,
+        70
+      ]
+    }
+  ],
+  "validation_metrics": {
+    "mae": 0.002000718361239859,
+    "rmse": 0.0071774698188962005,
+    "mape": 5.2424725455268755,
+    "coverage_95": 0.6,
+    "interval_width": 0.0002450828419623917
+  }
+}

@@ -1,0 +1,281 @@
+Detailed Teaching Plan: LLM-Enhanced Mortality Risk Analysis and Life Expectancy Projection
+1. Learning Objectives
+Upon completion of this case study, students will be able to:
+Apply LLMs to analyze unstructured mortality data and extract patterns from textual descriptions in CDC Wonder cause-of-death narratives
+Integrate traditional actuarial mortality models (Lee-Carter, CBD) with LLM-generated insights for enhanced projections
+Quantify epistemic and aleatoric uncertainty in life expectancy projections using ensemble methods
+Validate AI-augmented actuarial models using backtesting and sensitivity analysis
+Communicate complex uncertainty measures to non-technical stakeholders using LLM-generated narratives
+Critically evaluate the limitations and risks of using generative AI in mortality modeling
+2. Skills Demonstrated
+LLM Prompting Skills:
+Zero-shot classification of cause-of-death narratives
+Few-shot learning for mortality trend identification
+Chain-of-thought prompting for complex reasoning about mortality patterns
+Prompt ensemble techniques for uncertainty quantification
+Retrieval-augmented generation (RAG) for incorporating external mortality research
+Statistical Skills:
+Time series analysis and decomposition
+Bootstrapping for confidence intervals
+Bayesian inference for parameter uncertainty
+Model averaging and ensemble methods
+Goodness-of-fit testing (chi-square, Kolmogorov-Smirnov)
+Actuarial Skills:
+Lee-Carter model implementation and extensions
+Cohort effect modeling (CBD/APC models)
+Mortality table graduation techniques
+Life expectancy calculation methods
+Experience analysis and credibility theory
+Python Coding Skills:
+API integration (CDC Wonder, HMD)
+Pandas for mortality data manipulation
+Statsmodels for time series analysis
+LangChain for LLM orchestration
+Plotly for interactive mortality visualizations
+3. Data Sources and Access
+Primary Data Sources:
+CDC Wonder (wonder.cdc.gov)
+Access: Free API with registration
+Data: US mortality 1999-2023, cause-of-death text
+Format: JSON/CSV via API
+Key fields: Age, cause text, ICD-10 codes, demographics
+Human Mortality Database (mortality.org)
+Access: Free with academic registration
+Data: 40+ countries, historical mortality 1750-2022
+Format: Text files, standardized structure
+Key fields: Death rates, exposures, life tables by age/year
+WHO Global Health Observatory
+Access: Open API (apps.who.int/gho/data)
+Data: Global mortality indicators
+Format: JSON/XML
+Key fields: Life expectancy, cause-specific mortality
+SSA Actuarial Tables
+Access: Direct download (ssa.gov/oact/STATS)
+Data: US period and cohort life tables
+Format: Excel/CSV
+Key fields: Mortality rates, life expectancies
+4. Modeling Goals
+The primary goal is to create a hybrid mortality projection system that:
+Identifies emerging mortality patterns not captured by traditional models
+Quantifies uncertainty in 10-30 year life expectancy projections
+Provides interpretable explanations for mortality trends
+Generates scenario-based projections incorporating qualitative risk factors
+Produces confidence intervals that reflect both parameter and model uncertainty
+5. LLM Purpose Within the Life Expectancy Model
+The LLM serves five key functions:
+Pattern Discovery:
+Analyze cause-of-death narratives to identify emerging risks
+Detect subtle correlations in mortality data descriptions
+Flag anomalies requiring actuarial investigation
+Scenario Generation:
+Create plausible future mortality scenarios based on current trends
+Generate narratives linking socioeconomic factors to mortality
+Produce "what-if" scenarios for stress testing
+Model Selection:
+Recommend appropriate mortality models based on data characteristics
+Identify regime changes requiring model switching
+Suggest model combinations for ensemble approaches
+Uncertainty Narration:
+Convert statistical confidence intervals to intuitive explanations
+Generate risk reports for different stakeholder audiences
+Create visualizations with contextual annotations
+Validation Support:
+Compare model outputs with external research findings
+Generate hypotheses for observed deviations
+Suggest additional data sources for validation
+6. Model Specifications
+Base Mortality Model (Lee-Carter):
+python
+# Core Lee-Carter implementation
+log(m_xt) = a_x + b_x * k_t + ε_xt
+Where:
+- m_xt: mortality rate at age x, time t
+- a_x: average log mortality at age x
+- b_x: sensitivity of age x to mortality change
+- k_t: mortality index (time trend)
+- ε_xt: error term
+LLM Enhancement Layer:
+python
+# LLM adjustments to base projections
+m_xt_adjusted = m_xt_base * (1 + δ_LLM)
+Where δ_LLM is derived from:
+1. Cause-of-death pattern analysis
+2. Emerging risk identification
+3. External factor incorporation
+Ensemble Architecture:
+python
+# Multiple model combination
+LE_ensemble = Σ(w_i * LE_i)
+Models include:
+1. Traditional Lee-Carter
+2. LLM-adjusted Lee-Carter
+3. CBD model for older ages
+4. Machine learning gradient boosting
+5. LLM scenario-based projection
+7. Uncertainty Quantification
+Three-Layer Uncertainty Framework:
+Layer 1: Parameter Uncertainty
+Bootstrap residuals from historical fit (1000 iterations)
+Bayesian posterior distributions for model parameters
+Monte Carlo simulation of parameter combinations
+Layer 2: Model Uncertainty
+Ensemble of 5 different models with varying weights
+LLM generates alternative model specifications
+Cross-validation to assess model stability
+Layer 3: Scenario Uncertainty
+LLM generates 10-20 plausible future scenarios
+Each scenario has probability weights from expert elicitation
+Scenarios include: pandemics, medical breakthroughs, climate impacts
+Implementation:
+python
+def calculate_uncertainty(data, models, n_simulations=1000):
+    results = []
+    # Parameter uncertainty via bootstrap
+    for i in range(n_simulations):
+        boot_data = bootstrap_sample(data)
+        param_estimates = fit_models(boot_data, models)
+        # Model uncertainty via ensemble
+        model_projections = []
+        for model in models:
+            proj = model.project(param_estimates)
+            model_projections.append(proj)
+        # Scenario uncertainty via LLM
+        scenarios = llm.generate_scenarios(context=data)
+        scenario_adjustments = calculate_impacts(scenarios)
+        combined = combine_uncertainties(
+            model_projections, 
+            scenario_adjustments
+        )
+        results.append(combined)
+    return calculate_intervals(results, [0.025, 0.5, 0.975])
+8. Output Metrics
+Primary Metrics:
+Period life expectancy at birth (e₀) with 95% confidence intervals
+Cohort life expectancy for current newborns
+Probability of survival to ages 65, 75, 85
+Mortality improvement rates by age group
+Years of life lost due to specific causes
+Uncertainty Metrics:
+Prediction intervals: 50%, 80%, 95% levels
+Coefficient of variation for life expectancy
+Probability distributions for key ages
+Scenario impact analysis (tornado diagrams)
+Model contribution weights in ensemble
+LLM-Generated Insights:
+Emerging risk alerts with confidence scores
+Narrative explanations of mortality trends
+Stakeholder-specific summaries
+Comparison with international benchmarks
+9. Uncertainty Definition and Measurement
+Formal Definitions:
+Aleatoric Uncertainty: Inherent randomness in mortality
+Measured via: Poisson variance in death counts
+Quantified by: Standard errors from historical volatility
+Epistemic Uncertainty: Knowledge limitations
+Measured via: Model disagreement in ensemble
+Quantified by: Variance across model predictions
+LLM Uncertainty: AI model confidence
+Measured via: Prompt ensemble variation
+Quantified by: Token probability distributions
+Measurement Framework:
+python
+def measure_uncertainty_components(projections):
+    # Aleatoric: within-model variation
+    aleatoric = np.std(projections['bootstrap_samples'], axis=0)
+    # Epistemic: between-model variation
+    epistemic = np.std(projections['model_means'], axis=0)
+    # LLM: prompt ensemble variation
+    llm_uncertainty = np.std(projections['llm_scenarios'], axis=0)
+    # Total uncertainty (simplified addition)
+    total = np.sqrt(aleatoric**2 + epistemic**2 + llm_uncertainty**2)
+    return {
+        'aleatoric': aleatoric,
+        'epistemic': epistemic,
+        'llm': llm_uncertainty,
+        'total': total
+    }
+10. Output Interpretation
+Interpretation Guidelines:
+For Actuaries:
+Focus on model decomposition and assumption sensitivity
+Examine age-specific patterns and cohort effects
+Assess reserve implications of uncertainty bounds
+For Management:
+Emphasize scenario probabilities and business impact
+Highlight key risk drivers identified by LLM
+Provide decision trees for strategic planning
+For Regulators:
+Document model governance and validation
+Show compliance with actuarial standards
+Demonstrate conservative bias in uncertainty estimates
+LLM-Generated Interpretation:
+python
+interpretation_prompt = """
+Given life expectancy projection of {le_central} years 
+with 95% CI [{le_lower}, {le_upper}], generate:
+1. Executive summary (2 sentences)
+2. Key drivers of uncertainty (3 bullets)
+3. Comparison to prior projection
+4. Risk factors to monitor
+Consider audience: {stakeholder_type}
+"""
+11. Validation Framework
+Multi-Level Validation:
+Level 1: Statistical Validation
+Backtesting on historical data (holdout last 5 years)
+Residual analysis for model assumptions
+Cross-validation across different time periods
+Level 2: Actuarial Validation
+Comparison with published actuarial tables
+Consistency checks with industry benchmarks
+Expert review of assumption changes
+Level 3: LLM Validation
+Human expert evaluation of LLM-identified patterns
+Comparison of LLM scenarios with actuarial judgment
+A/B testing of LLM vs traditional projections
+Validation Metrics:
+python
+def validate_model(actual, predicted, confidence_intervals):
+    metrics = {
+        'mae': mean_absolute_error(actual, predicted),
+        'coverage': calculate_coverage(actual, confidence_intervals),
+        'interval_width': np.mean(confidence_intervals[1] - confidence_intervals[0]),
+        'bias': np.mean(predicted - actual),
+        'reliability': reliability_diagram(actual, predicted, confidence_intervals)
+    }
+    # LLM interpretation of validation results
+    llm_assessment = llm.evaluate_validation(metrics, context="mortality projection")
+    return metrics, llm_assessment
+12. Extensions for Advanced GenAI Concepts
+Extension 1: Causal AI Integration
+Use LLMs to hypothesize causal relationships
+Implement causal inference for mortality drivers
+Generate counterfactual scenarios
+Extension 2: Explainable AI Dashboard
+Interactive visualizations with LLM explanations
+Sensitivity analysis with natural language queries
+Automated report generation for different audiences
+Extension 3: Adversarial Testing
+Generate adversarial scenarios to test model robustness
+Use LLMs to identify potential model failures
+Implement defensive strategies against data drift
+Implementation Timeline (12-Week Course)
+Weeks 1-2: Data acquisition and exploration Weeks 3-4: Traditional mortality model implementation Weeks 5-6: LLM integration and prompt engineering Weeks 7-8: Uncertainty quantification framework Weeks 9-10: Validation and backtesting Weeks 11-12: Extensions and final presentations
+Assessment Rubric
+Technical Implementation (40%) 
+Correct mortality model implementation
+Effective LLM integration
+Robust uncertainty quantification
+Analysis and Interpretation (30%) 
+Insightful pattern identification
+Appropriate uncertainty communication
+Valid model validation
+Innovation and Extensions (20%) 
+Creative use of LLM capabilities
+Novel uncertainty approaches
+Practical applicability
+Professional Communication (10%) 
+Clear documentation
+Stakeholder-appropriate reporting
+Ethical considerations addressed
+This comprehensive plan provides students with hands-on experience combining traditional actuarial techniques with cutting-edge AI capabilities, preparing them for the evolving landscape of actuarial practice.
